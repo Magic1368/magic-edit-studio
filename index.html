@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f7fa">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; media-src blob:; img-src data: blob: 'self'; connect-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; base-uri 'none'; object-src 'none'; form-action 'none'; frame-src 'none'; worker-src 'none'">
+<meta name="description" content="用 266 款动效编辑多轨口播项目，试听卡点，导出剪映工程或透明 MOV。视频与项目在浏览器本地处理。">
+<title>Magic智能剪辑工作台 V4.1</title>
+<link rel="icon" href="mark.svg"><link rel="stylesheet" href="studio.css?v=41-1">
+</head>
+<body>
+<header>
+<div id="brand"><img alt="" width="34" height="34" src="mark.svg"><span>Magic<span class="brand-detail">智能剪辑</span>工作台</span><b>V4.1</b></div>
+<span class="vr"></span>
+<nav aria-label="切换工作台">
+<a id="warehouse" href="https://magic1368.github.io/koubo-motion-studio/" target="_blank" rel="noopener noreferrer" aria-label="Magic动效仓库，在新标签中打开"><span>动效</span>仓库<span> ↗</span></a>
+<a id="classic" href="https://magic1368.github.io/koubo-motion-studio/studio.html" target="_blank" rel="noopener noreferrer" aria-label="V4.0 工作台，在新标签中打开">V4.0<span> 工作台 ↗</span></a>
+</nav>
+<div class="grow"></div>
+<button id="help" title="使用说明" aria-label="使用说明"><i data-icon="help"></i></button>
+<button id="open" title="打开本机的 .magic 文件或视频" class="pale"><i data-icon="folder"></i>打开<span class="open-long">项目</span></button>
+<button id="save" title="把视频、字幕和动效一起存成 .magic 文件"><i data-icon="save"></i>保存<span class="long">项目</span></button>
+<button id="export" class="primary"><i data-icon="download"></i>导出<span class="long">剪映工程</span></button>
+</header>
+<main>
+<aside id="left">
+ <div class="lib-top">
+  <div class="row"><h2>替换动效</h2><span class="grow"></span><button id="shuffle" class="pale"><i data-icon="shuffle"></i>换一个</button></div>
+  <div class="tabs"><button id="recommended" class="on">智能推荐</button><button id="library">全部 <span id="count">266</span></button></div>
+  <label id="search"><i data-icon="search"></i><input id="query" type="search" placeholder="搜索名称、关键词、编号" aria-label="查找模板"></label>
+ </div>
+ <div id="lib-hint">悬停预览，点击替换当前片段</div>
+ <div id="cards"></div>
+</aside>
+<section id="monitor">
+ <div class="stage-head row"><strong id="projectName"></strong><span id="meta"></span><div class="grow"></div><button id="audition" title="从强调点前一小段开始，带原声试听"><i data-icon="play"></i>试听卡点</button><button id="videoPick"><i data-icon="plus"></i>导入口播</button></div>
+ <div id="stage">
+  <div id="screen"><video playsinline preload="auto" id="video"></video><canvas id="scene" aria-label="口播与动效实时合成预览"></canvas><button id="dragArt" aria-label="拖动当前动效" title="拖动调整位置"></button></div>
+  <span id="previewing" hidden></span>
+  <button id="expand" aria-label="全屏预览" title="全屏预览"><i data-icon="expand"></i></button>
+ </div>
+ <div class="transport">
+  <div><b id="clock">00:00.00</b><span id="total"></span></div>
+  <div class="row player"><button id="prev" title="上一个动效" aria-label="上一个动效"><i data-icon="prev"></i></button><button id="play" aria-label="播放或暂停" title="空格 播放或暂停"><i data-icon="play"></i></button><button id="next" title="下一个动效" aria-label="下一个动效"><i data-icon="next"></i></button></div>
+  <div class="row right"><button id="loop" title="循环当前动效" aria-label="循环当前动效"><i data-icon="loop"></i></button><button id="mute" title="静音" aria-label="静音"><i data-icon="volume"></i></button><select id="rate" aria-label="预览倍速"><option value=".5">0.5×</option><option value=".75">0.75×</option><option value="1" selected>1.0×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option></select></div>
+ </div>
+</section>
+<aside id="right">
+ <div id="insHead">
+  <div class="row"><span id="clipId"></span><h2 id="clipName">选择动效</h2><div class="grow"></div><button id="lock" title="锁定或解锁当前动效" aria-label="锁定或解锁"><i data-icon="unlock"></i></button><button id="restore" title="一键还原这个片段"><i data-icon="reset"></i>还原</button></div>
+  <div id="tools" class="tabs"><button class="on" data-panel="props">样式</button><button data-panel="timing">节奏</button><button data-panel="script">字幕</button></div>
+ </div>
+ <div id="insBody">
+  <p id="notice" hidden></p>
+  <div id="props"></div><div id="timing" hidden></div><div id="script" hidden></div>
+ </div>
+</aside>
+</main>
+<div id="phone"><button data-tab="left">替换动效</button><button data-tab="monitor" class="on">口播预览</button><button data-tab="right">编辑片段</button></div>
+<section id="timeline">
+ <div class="toolbar row">
+  <button id="undo" aria-label="撤销" title="撤销 Ctrl + Z"><i data-icon="undo"></i></button><button id="redo" aria-label="重做" title="重做 Ctrl + Shift + Z"><i data-icon="redo"></i></button><div class="vr"></div>
+  <button id="add"><i data-icon="plus"></i>加动效</button><button id="remove" aria-label="删除当前动效" title="删除当前动效"><i data-icon="trash"></i></button>
+  <button id="match"><i data-icon="magic"></i>智能匹配</button>
+  <button id="srtPick" title="导入字幕或 V3.6 配方"><i data-icon="text"></i>导入字幕</button><button id="privacy" title="项目保存与分享说明"><i data-icon="lock"></i>仅在本机处理</button>
+  <div class="grow"></div>
+  <button id="snap" class="active" title="拖动时吸附到词和字幕"><i data-icon="magnet"></i>吸附</button>
+  <button id="fit" title="显示完整时间线">适应</button><input type="range" id="zoom" min="1" max="15" step=".25" value="1" aria-label="时间线缩放">
+ </div>
+ <div class="tracks">
+  <div class="lanes"><span>时间</span><span><i data-icon="mic"></i>口播</span><span><i data-icon="text"></i>字幕</span><span><i data-icon="layers"></i>动效</span><span><i data-icon="volume"></i>音效</span></div>
+  <div id="scroll"><div id="axis">
+   <div id="ruler"></div><div id="wave"><canvas></canvas><span></span></div><div id="subs"></div><div id="fx"></div><div id="sounds"></div>
+   <div id="cursor"></div>
+  </div></div>
+ </div>
+</section>
+<div id="status" hidden role="status"></div>
+<input type="file" hidden id="picker" multiple>
+<dialog id="modal"><div class="row"><h2 id="modalTitle"></h2><span class="grow"></span><button id="close" aria-label="关闭"><i data-icon="close"></i></button></div><div id="content"></div></dialog>
+<script src="catalog.js"></script><script src="motion118.js"></script><script src="motion148.js"></script>
+<script src="frames.js?v=41-1"></script><script src="mov.js?v=41-1"></script><script src="export.js?v=41-1"></script>
+<script src="matching.js?v=41-1"></script><script src="studio-render.js?v=41-1"></script><script src="studio-project.js?v=41-1"></script>
+<script src="studio-native.js?v=41-1"></script><script src="timeline-export.js?v=41-1"></script><script src="studio.js?v=41-1"></script>
+</body></html>
