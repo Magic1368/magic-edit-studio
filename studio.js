@@ -58,8 +58,13 @@ function undo(from,to){
 }
 $('undo').onclick=()=>undo(history,future);$('redo').onclick=()=>undo(future,history);
 window.addEventListener('beforeunload',e=>{if(dirty&&media){e.preventDefault();e.returnValue=''}});
+function historyClearShare(){
+ try{window.history.replaceState(null,'',location.pathname+location.search)}catch{}
+}
 function initDocument(json,file,src,duration,width,height){
  stop();if(url)URL.revokeObjectURL(url);url=src;media=file;decoded=null;wave=null;
+ shareSession++;$('received').hidden=true;
+ if(location.hash.startsWith('#share='))historyClearShare();
  doc=json;doc.duration=duration;doc.width=width;doc.height=height;
  doc.protectedRanges??=[];
  window.MagicNative?.bind(file,paint);
@@ -634,7 +639,7 @@ function auto(cues,len,w,h,barriers=[],mixed=false){
  if(mixed)for(const e of result)e.sfx='off';
  return result;
 }
-async function openFiles(list,initial=false){
+async function openFiles(list,initial=false,changes=null){
  const files=Array.from(list);if(!files.length)return;
  const job=++serial;
  const find=re=>files.find(f=>re.test(f.name));
@@ -644,7 +649,13 @@ async function openFiles(list,initial=false){
  stop();let src;
  try{
   let json={},file=movie;
-  if(project)({json,media:file}=await P.read(project));
+  if(project){
+   ({json,media:file}=await P.read(project));
+   if(changes){
+    if(!Array.isArray(changes.events)||!Array.isArray(changes.cues))throw Error('动效更新格式不完整。');
+    for(const k of ['events','cues','selected','originals','playhead'])json[k]=changes[k];
+   }
+  }
   let [duration,width,height]=[doc.duration,doc.width,doc.height];
   if(file){
    src=URL.createObjectURL(file);[duration,width,height]=await probe(file,src);
@@ -712,10 +723,10 @@ $('save').onclick=()=>{
  catch(err){issue(err)}
 };
 $('privacy').onclick=()=>{
- dialog('项目保存与分享');
- content.append(make('h3','','分享网址'),note('新打开的页面只显示试剪示例。你选的视频、字幕和动效在当前浏览器内处理，不会上传到网站。'),
-  make('h3','','换电脑继续编辑'),note('先点「保存项目」，再把 .magic 文件传到另一台电脑。在那里打开 V4.1，点「打开项目」选择它。'),
-  make('h3','','留意文件内容'),note('视频项目的 .magic 文件包含底片和声音，请只交给可信的人。网页不会云端备份，刷新或关闭前记得保存。'));
+ dialog('项目与隐私');
+ content.append(make('h3','','普通网址只显示示例'),note('打开、编辑、保存和导出均在本机完成，网页没有后台同步。'),
+  make('h3','','专属分享链接'),note('只有管理员点击「确认上传并生成链接」，才会上传已加密的项目。链接包含解密所需的信息，持有者可查看、修改并保存副本。'),
+  make('h3','','保存和撤销'),note('分享链接 7 天后失效。撤销只能停止新的读取，不能收回对方已保存的副本。离开网页前请把修改保存到本机。'));
 };
 async function cover(){
  if(video.readyState<2)return;
@@ -770,7 +781,7 @@ $('export').onclick=()=>{
  content.append(note('剪映工程里的文字可编辑，复杂图形按透明图层采样。想继续替换模板，请点顶部「保存项目」。'));
 };
 $('help').onclick=()=>{
- dialog('V4.1 多轨工作台 · 快速上手');
+ dialog('V4.2 多轨工作台 · 快速上手');
  for(const [h,s] of [
   ['1　打开口播或项目','将视频和 SRT 一起拖入，或打开 .magic 项目。已有 V3.6 配方可随底片导入 applied-recipe.json。可在本机版先识别口播，再将字幕导入网页。'],
   ['2　选择片段，点击替换','点时间线上的紫色片段，悬停模板看效果，再点击应用。「换一个」会优先试没用过的推荐。「锁定」可保留满意的片段。'],
@@ -781,5 +792,13 @@ $('help').onclick=()=>{
  ])content.append(make('h3','',h),note(s));
  const a=make('a','','更多导入与导出说明');a.href='about.html';a.target='_blank';a.rel='noopener';content.append(a);
 };
+let shareSession=0; const sharedHash=location.hash;
 demo();requestAnimationFrame(tick);
+window.MagicShare.start({
+ dialog,close,content,say,hash:sharedHash,clearHash:historyClearShare,
+ title:()=>doc.name,pack:()=>P.pack({...doc,playhead:t},media),
+ session:()=>shareSession,
+ timeline:()=>({events:doc.events,cues:doc.cues,originals:doc.originals,playhead:t,selected:doc.selected}),
+ open:async (file,edit)=>{await openFiles([file],false,edit);$('received').hidden=false}
+});
 })();

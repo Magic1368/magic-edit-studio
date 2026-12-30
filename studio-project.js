@@ -1,4 +1,4 @@
-/* .magic is an uncompressed local bundle. UTF-8 manifest + unchanged media, never uploaded. */
+/* .magic is an uncompressed local bundle. UTF-8 manifest + unchanged media. Sharing requires explicit confirmation. */
 (()=>{
 'use strict';
 const items=new Map(MOTIONS.map(x=>[x.id,x])),num=(n,d=0)=>Number.isFinite(+n)?+n:d;

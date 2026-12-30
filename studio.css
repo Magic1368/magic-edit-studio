@@ -133,3 +133,37 @@ body{grid-template-columns:minmax(0,1fr)}
 #monitor,#timeline{grid-template-columns:minmax(0,1fr)}
 .stage-head strong{min-width:0;text-overflow:ellipsis}
 @media(max-width:380px){.transport .player{left:44%}#audition i,#videoPick i{display:none}}
+
+/* Share controls */
+#share{background:#eeecff;color:var(--purple);font-weight:650;gap:6px}
+#share:hover{background:#e3e0ff}
+#received{flex:none;color:#14715e;background:#e6f7f2;font-size:11px;border-radius:5px;padding:3px 6px}
+#content.sharing{margin-top:16px}
+.sharing p{font-size:13px;line-height:1.75;margin:12px 0;color:#565e74}
+.share-summary{border-radius:12px;padding:16px;background:linear-gradient(105deg,#f0eeff,#f3f6ff);overflow-wrap:anywhere}
+.sharing strong,.sharing small{display:block}
+.sharing strong{font-size:14px;line-height:1.5}
+.sharing small{color:#616780;font-size:12px;margin-top:3px}
+.share-summary strong{font-size:16px;color:#3a3393}
+.sharing input.key-input{height:42px;width:100%;border:1px solid #cfd2e7;letter-spacing:.02em;padding:9px;border-radius:8px;background:white;font:14px/1.4 "Segoe UI",system-ui}
+.sharing input.key-input:focus{outline:2px solid #8b82fc;outline-offset:1px}
+.sharing button.full{justify-content:center;min-height:42px}
+.sharing .share-error,.sharing .share-warn{padding:11px;border-radius:8px;background:#fff0f0;color:#a33546}
+.sharing .share-warn{background:#fff7dc;color:#976128}
+.sharing .text-button,.sharing a{font-size:13px;font-weight:600;color:var(--purple);text-decoration:none;margin:9px 0 0;padding:5px 1px}
+.sharing a{display:inline-block;text-decoration:underline;text-underline-offset:3px;color:#646b83;font-weight:400;font-size:12px}
+.share-meter{margin-top:18px}
+.share-row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:13px}
+.cap-bar{height:7px;margin:8px 0;display:flex;border-radius:8px;background:#ebedf4;overflow:hidden}
+.cap-bar i{display:block;background:#5848e7}
+.cap-bar i+i{background:#a9a2fc}
+.sharing .share-item{border-top:1px solid #e8eaf2;padding:13px 0;overflow-wrap:anywhere}
+.share-item .share-row>div{flex:1;min-width:0}
+.share-item .revoke-share{color:#b33e50;background:#fbf0f1;padding:6px 12px}
+.sharing progress{width:100%;height:10px;margin-top:8px;accent-color:var(--purple)}
+@media(max-width:1140px){header{gap:5px;padding-inline:11px}#brand .brand-detail{display:none}}
+@media(max-width:925px){header nav a span,header button .long{display:none}}
+@media(max-width:760px){#brand>span,header button:is(#open,#save,#export) i,#share svg{display:none}header{gap:3px}#brand b{display:block}}
+@media(max-width:520px){#open .open-long{display:none}header{padding:0 5px;gap:1px}header nav a{padding-inline:4px}header button,#export{padding:7px 6px}#brand{gap:2px}#brand b{font-size:10px;padding:3px}#help{padding:4px}}
+@media(max-width:374px){#brand b{display:none}#brand img{width:20px;height:20px}header button,#export{padding:7px 4px}header nav a{padding-inline:3px}#help{padding:2px}}
+@media(max-width:410px){#received{font-size:10px;padding:2px 4px}#brand:after{display:none}}

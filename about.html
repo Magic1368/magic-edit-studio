@@ -5,16 +5,23 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
-<title>使用指南 · Magic智能剪辑工作台 V4.1</title>
+<title>使用指南 · Magic智能剪辑工作台 V4.2</title>
 <link rel="icon" href="mark.svg">
 <style>
 *{box-sizing:border-box}body{margin:0;color:#222745;background:#f7f8fc;font:16px/1.8 system-ui,"Microsoft YaHei",sans-serif}main,nav{margin:auto;width:min(760px,92%)}nav{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:26px 0}nav a:first-child{margin-right:auto;display:flex;align-items:center;gap:10px;font-weight:700}a{color:#5046cd;text-underline-offset:4px}nav a{text-decoration:none}a:hover{text-decoration:underline}main{padding:clamp(18px,5vw,46px);margin-bottom:48px;background:white;border:1px solid #e4e6f1;border-radius:20px}h1{font-size:clamp(24px,5vw,32px);margin:0 0 18px}h2{margin:32px 0 6px;font-size:20px}p{margin:0 0 12px;color:#4d526d}strong{color:#242a40}.hint{background:#eff8f6;color:#215f4e;padding:16px 20px;border-radius:12px}li{margin-bottom:8px}ol{padding-left:22px}.start{display:inline-block;padding:9px 21px;color:white;background:#5144db;border-radius:10px;margin-top:16px;text-decoration:none}
 </style></head>
 <body>
-<nav><a href="./"><img src="mark.svg" width="30" height="30" alt="">返回 V4.1</a><a href="https://magic1368.github.io/koubo-motion-studio/" target="_blank" rel="noopener noreferrer">动效仓库 ↗</a><a href="https://magic1368.github.io/koubo-motion-studio/studio.html" target="_blank" rel="noopener noreferrer">V4.0 工作台 ↗</a></nav>
+<nav><a href="./"><img src="mark.svg" width="30" height="30" alt="">返回 V4.2</a><a href="https://magic1368.github.io/koubo-motion-studio/" target="_blank" rel="noopener noreferrer">动效仓库 ↗</a><a href="https://magic1368.github.io/koubo-motion-studio/studio.html" target="_blank" rel="noopener noreferrer">V4.0 工作台 ↗</a></nav>
 <main>
-<h1>在 V4.1 里接着剪</h1>
-<p class="hint"><strong>分享网址只会打开试剪示例。</strong> 网页在本机处理视频和项目，不提供云端存储。换电脑时请先保存 .magic 文件。文件含视频和声音，只交给你信任的人。</p>
+<h1>在 V4.2 里接着剪</h1>
+<p class="hint"><strong>普通网址打开试剪示例。</strong> 日常编辑、保存、导出只在本机完成。点击「分享」后，只有管理员再次确认上传，才会把当前项目的加密副本发送到私有存储。</p>
+<h2 id="share">把项目交给另一台电脑</h2>
+<ol><li>打开项目，点击「分享」。管理员输入私下保管的分享管理码，检查用量和项目大小。管理码只在当前标签页内存中保留。请勿把它发给接收人。</li><li>点击「确认上传并生成链接」。复制完整链接发给可信的人。专属链接含解密信息，任何持有者都能读取并保留项目，转发链接也会转交这项权限。</li><li>对方用浏览器打开专属链接，工作台自动加载可编辑副本。选中时间线片段即可替换动效。点「保存项目」下载改好的 .magic，修改不会自动回传或覆盖原稿。</li></ol>
+<p><strong>只更新修改</strong>　在同一标签页继续编辑同一个项目，点击「分享 → 确认更新原链接」。只传动效、字幕和时间线，媒体沿用原稿，原链接的到期时间不变。其他人重新打开链接即可看到更新。另建新链接会独立上传整份项目。</p>
+<p>链接有效期 7 天。项目到期后无法再读取，系统会定期清理云端文件。通过「分享 → 管理链接」可以提前撤销，已下载的副本不受影响。关闭或刷新网页前请自行保存修改和链接。</p>
+<h2>用量与限制</h2>
+<p>单个项目最多 900 MB。工作台按实际上传字节预留空间，8 GB 提醒，9 GB 停止新增。按最近 32 个 UTC 日期统计，A 类操作最多 90 万次，B 类操作最多 900 万次。预算只覆盖这个分享服务，封顶后相应请求暂停。账户中其他业务、不同计费周期和云厂商价格变化可能影响账单。</p>
+<p>首次使用前需要管理员启用专属分享服务。未启用时，本地编辑、保存及导出仍可使用。浏览器需要足够的本机可用空间，推荐 Chrome 或 Edge。</p>
 <h2>打开一个项目</h2>
 <p>点击「打开项目」选择 .magic 文件，或直接把文件拖进来。也可以同时拖入视频与 SRT 字幕，从一条新口播开始。推荐使用电脑上的 Chrome 或 Edge，视频建议使用 H.264 编码的 MP4。</p>
 <p>只有视频时可以手动添加动效。需要自动识别口播时，先在本机版生成字幕，再导入网页版。</p>

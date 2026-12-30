@@ -6,13 +6,13 @@
 <meta name="theme-color" content="#f6f7fa">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; media-src blob:; img-src data: blob: 'self'; connect-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; base-uri 'none'; object-src 'none'; form-action 'none'; frame-src 'none'; worker-src 'none'">
-<meta name="description" content="用 266 款动效编辑多轨口播项目，试听卡点，导出剪映工程或透明 MOV。视频与项目在浏览器本地处理。">
-<title>Magic智能剪辑工作台 V4.1</title>
-<link rel="icon" href="mark.svg"><link rel="stylesheet" href="studio.css?v=41-1">
+<meta name="description" content="用 266 款动效编辑多轨口播项目，试听卡点，导出剪映工程或透明 MOV。默认本地编辑，主动确认后才上传加密项目。">
+<title>Magic智能剪辑工作台 V4.2</title>
+<link rel="icon" href="mark.svg"><link rel="stylesheet" href="studio.css?v=42-1">
 </head>
 <body>
 <header>
-<div id="brand"><img alt="" width="34" height="34" src="mark.svg"><span>Magic<span class="brand-detail">智能剪辑</span>工作台</span><b>V4.1</b></div>
+<div id="brand"><img alt="" width="34" height="34" src="mark.svg"><span>Magic<span class="brand-detail">智能剪辑</span>工作台</span><b>V4.2</b></div>
 <span class="vr"></span>
 <nav aria-label="切换工作台">
 <a id="warehouse" href="https://magic1368.github.io/koubo-motion-studio/" target="_blank" rel="noopener noreferrer" aria-label="Magic动效仓库，在新标签中打开"><span>动效</span>仓库<span> ↗</span></a>
@@ -22,6 +22,7 @@
 <button id="help" title="使用说明" aria-label="使用说明"><i data-icon="help"></i></button>
 <button id="open" title="打开本机的 .magic 文件或视频" class="pale"><i data-icon="folder"></i>打开<span class="open-long">项目</span></button>
 <button id="save" title="把视频、字幕和动效一起存成 .magic 文件"><i data-icon="save"></i>保存<span class="long">项目</span></button>
+<button id="share" title="分享项目 · 链接有效期 7 天" aria-label="分享项目"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="6" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.5 6.8-4m-6.8 7 6.8 4"/></svg>分享</button>
 <button id="export" class="primary"><i data-icon="download"></i>导出<span class="long">剪映工程</span></button>
 </header>
 <main>
@@ -35,7 +36,7 @@
  <div id="cards"></div>
 </aside>
 <section id="monitor">
- <div class="stage-head row"><strong id="projectName"></strong><span id="meta"></span><div class="grow"></div><button id="audition" title="从强调点前一小段开始，带原声试听"><i data-icon="play"></i>试听卡点</button><button id="videoPick"><i data-icon="plus"></i>导入口播</button></div>
+ <div class="stage-head row"><strong id="projectName"></strong><span id="meta"></span><span id="received" title="编辑只影响当前副本，请另存保留修改" hidden>分享副本</span><div class="grow"></div><button id="audition" title="从强调点前一小段开始，带原声试听"><i data-icon="play"></i>试听卡点</button><button id="videoPick"><i data-icon="plus"></i>导入口播</button></div>
  <div id="stage">
   <div id="screen"><video playsinline preload="auto" id="video"></video><canvas id="scene" aria-label="口播与动效实时合成预览"></canvas><button id="dragArt" aria-label="拖动当前动效" title="拖动调整位置"></button></div>
   <span id="previewing" hidden></span>
@@ -64,7 +65,7 @@
   <button id="undo" aria-label="撤销" title="撤销 Ctrl + Z"><i data-icon="undo"></i></button><button id="redo" aria-label="重做" title="重做 Ctrl + Shift + Z"><i data-icon="redo"></i></button><div class="vr"></div>
   <button id="add"><i data-icon="plus"></i>加动效</button><button id="remove" aria-label="删除当前动效" title="删除当前动效"><i data-icon="trash"></i></button>
   <button id="match"><i data-icon="magic"></i>智能匹配</button>
-  <button id="srtPick" title="导入字幕或 V3.6 配方"><i data-icon="text"></i>导入字幕</button><button id="privacy" title="项目保存与分享说明"><i data-icon="lock"></i>仅在本机处理</button>
+  <button id="srtPick" title="导入字幕或 V3.6 配方"><i data-icon="text"></i>导入字幕</button><button id="privacy" title="项目保存与分享说明"><i data-icon="lock"></i>默认本机处理</button>
   <div class="grow"></div>
   <button id="snap" class="active" title="拖动时吸附到词和字幕"><i data-icon="magnet"></i>吸附</button>
   <button id="fit" title="显示完整时间线">适应</button><input type="range" id="zoom" min="1" max="15" step=".25" value="1" aria-label="时间线缩放">
@@ -81,7 +82,7 @@
 <input type="file" hidden id="picker" multiple>
 <dialog id="modal"><div class="row"><h2 id="modalTitle"></h2><span class="grow"></span><button id="close" aria-label="关闭"><i data-icon="close"></i></button></div><div id="content"></div></dialog>
 <script src="catalog.js"></script><script src="motion118.js"></script><script src="motion148.js"></script>
-<script src="frames.js?v=41-1"></script><script src="mov.js?v=41-1"></script><script src="export.js?v=41-1"></script>
-<script src="matching.js?v=41-1"></script><script src="studio-render.js?v=41-1"></script><script src="studio-project.js?v=41-1"></script>
-<script src="studio-native.js?v=41-1"></script><script src="timeline-export.js?v=41-1"></script><script src="studio.js?v=41-1"></script>
+<script src="frames.js?v=42-1"></script><script src="mov.js?v=42-1"></script><script src="export.js?v=42-1"></script>
+<script src="matching.js?v=42-1"></script><script src="studio-render.js?v=42-1"></script><script src="studio-project.js?v=42-1"></script>
+<script src="studio-native.js?v=42-1"></script><script src="timeline-export.js?v=42-1"></script><script src="site-config.js?v=42-1"></script><script src="share.js?v=42-1"></script><script src="studio.js?v=42-1"></script>
 </body></html>

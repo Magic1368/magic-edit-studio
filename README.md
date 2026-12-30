@@ -1,9 +1,7 @@
-# Magic智能剪辑工作台 V4.1
+# Magic智能剪辑工作台 V4.2
 
-[打开工作台](https://magic1368.github.io/magic-edit-studio/) · [使用指南](https://magic1368.github.io/magic-edit-studio/about.html) · [动效仓库](https://magic1368.github.io/koubo-motion-studio/) · [V4.0 工作台](https://magic1368.github.io/koubo-motion-studio/studio.html)
+[多轨工作台](https://magic1368.github.io/magic-edit-studio/) · [使用指南](https://magic1368.github.io/magic-edit-studio/about.html) · [动效仓库](https://magic1368.github.io/koubo-motion-studio/) · [V4.0 工作台](https://magic1368.github.io/koubo-motion-studio/studio.html)
 
-在浏览器中处理多轨口播项目。支持 266 款模板、分层替换、试听、听力练习保护和剪映工程导出。
+266 款模板，多轨动效替换、试听卡点、听力保护、剪映工程导出和限时分享。日常编辑保留在本机。仅在启用分享服务后，通过管理员明确确认，才上传项目的加密副本。普通网址不含任何草稿。
 
-网页从通用示例开始。打开的项目只在本机处理，网址不会携带编辑内容。请在关闭网页前下载 .magic 保存进度。视频项目的 .magic 和剪映工程包均包含媒体，请妥善保管。
-
-此仓库仅用于部署静态工具。请勿将项目、录音、视频或导出结果提交到仓库。
+专属链接持有者可读取项目并编辑本地副本。请妥善保管完整链接和下载的项目。不要将管理码、专属链接、录音、草稿或视频提交到这个静态网页仓库。
